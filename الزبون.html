@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Pro | تسجيل وتحقق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+        .header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .support-wa {
+            background: #25D366;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #1e293b;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+        }
+        .logout-btn {
+            background: #ef4444;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .auth-card {
+            max-width: 500px;
+            margin: 5vh auto;
+            background: #1e293b;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid #334155;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.7rem 0;
+            border-radius: 2rem;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .btn-secondary {
+            background: #22c55e;
+        }
+        .btn-wa {
+            background: #25D366;
+        }
+        .btn-gmail {
+            background: #EA4335;
+        }
+        .verification-code {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .method-selector {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .method-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            border: none;
+            cursor: pointer;
+            background: #334155;
+            color: white;
+            transition: 0.2s;
+        }
+        .method-btn.active {
+            background: #3b82f6;
+            box-shadow: 0 0 0 2px #60a5fa;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+        .product-card {
+            background: #1e293b;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            transition: transform 0.2s;
+            border: 1px solid #334155;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #facc15;
+        }
+        .product-price {
+            font-size: 1.5rem;
+            color: #22c55e;
+        }
+        .add-to-cart {
+            background: #3b82f6;
+            border: none;
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+        .cart-section {
+            background: #0f172a;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #334155;
+        }
+        .checkout-btn {
+            background: #22c55e;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            background: #1e293b;
+            border-radius: 1.2rem;
+            border: 1px solid #3b82f6;
+            z-index: 1000;
+        }
+        .chat-header {
+            background: #3b82f6;
+            padding: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 1.2rem 1.2rem 0 0;
+        }
+        .chat-body {
+            display: none;
+            flex-direction: column;
+            height: 350px;
+            background: #0f172a;
+        }
+        .chat-body.open {
+            display: flex;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 0.8rem;
+            overflow-y: auto;
+        }
+        .message-bubble {
+            padding: 0.5rem 0.8rem;
+            border-radius: 1rem;
+            margin: 0.3rem 0;
+            max-width: 85%;
+        }
+        .user-msg {
+            background: #3b82f6;
+            align-self: flex-end;
+            text-align: right;
+            margin-left: auto;
+        }
+        .admin-msg {
+            background: #334155;
+            align-self: flex-start;
+        }
+        .success-msg {
+            color: #22c55e;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .error-msg {
+            color: #f87171;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .chat-widget { width: 280px; }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <!-- شاشة تسجيل الدخول وإنشاء الحساب -->
+    <div v-if="!isLoggedIn" class="container">
+        <div class="auth-card">
+            <h2 style="text-align:center; color:#facc15">🔐 Technology Pro</h2>
+            <p style="text-align:center">تسجيل الدخول أو إنشاء حساب</p>
+            
+            <!-- تبويب تسجيل الدخول / إنشاء حساب -->
+            <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                <button @click="activeTab='login'" :style="{background: activeTab=='login' ? '#3b82f6' : '#334155'}" style="flex:1; padding:0.5rem; border-radius:2rem; border:none; color:white; cursor:pointer">تسجيل دخول</button>
+                <button @click="activeTab='register'" :style="{background: activeTab=='register' ? '#22c55e' : '#334155'}" style="flex:1; padding:0.5rem; border-radius:2rem; border:none; color:white; cursor:pointer">إنشاء حساب</button>
+            </div>
+
+            <!-- تسجيل الدخول -->
+            <div v-if="activeTab=='login'">
+                <input type="text" v-model="loginUsername" placeholder="اسم المستخدم أو البريد أو رقم الهاتف" class="input-field">
+                <input type="password" v-model="loginPassword" placeholder="كلمة السر" class="input-field">
+                <button @click="login" class="btn-primary">تسجيل دخول</button>
+                <p style="text-align:center; margin-top:1rem"><a href="#" @click.prevent="forgotPassword" style="color:#facc15">نسيت كلمة المرور؟</a></p>
+            </div>
+
+            <!-- إنشاء حساب جديد - اختيار طريقة واحدة فقط -->
+            <div v-if="activeTab=='register'">
+                <!-- اختيار طريقة إنشاء الحساب -->
+                <div class="method-selector">
+                    <button @click="registerMethod='whatsapp'" :class="['method-btn', {active: registerMethod=='whatsapp'}]">📱 تسجيل برقم الجوال</button>
+                    <button @click="registerMethod='email'" :class="['method-btn', {active: registerMethod=='email'}]">📧 تسجيل بالبريد الإلكتروني</button>
+                </div>
+
+                <!-- الاسم كامل (مشترك) -->
+                <input type="text" v-model="regFullName" placeholder="الاسم الكامل" class="input-field">
+                
+                <!-- حقل حسب الطريقة المختارة -->
+                <input v-if="registerMethod=='whatsapp'" type="tel" v-model="regPhone" placeholder="رقم الجوال (مثال: 201012345678)" class="input-field">
+                <input v-if="registerMethod=='email'" type="email" v-model="regEmail" placeholder="البريد الإلكتروني" class="input-field">
+                
+                <input type="password" v-model="regPassword" placeholder="كلمة السر" class="input-field">
+                
+                <!-- زر إرسال الكود حسب الطريقة -->
+                <button v-if="registerMethod=='whatsapp' && !verificationSent" @click="sendVerificationCode('whatsapp')" class="btn-primary btn-wa">📱 إرسال كود التحقق (واتساب)</button>
+                <button v-if="registerMethod=='email' && !verificationSent" @click="sendVerificationCode('email')" class="btn-primary btn-gmail">📧 إرسال كود التحقق (Gmail)</button>
+                
+                <!-- حقل إدخال الكود والتحقق -->
+                <div v-if="verificationSent" class="verification-code">
+                    <input type="text" v-model="verificationCode" placeholder="أدخل الكود المرسل" class="input-field">
+                    <button @click="verifyAndRegister" class="btn-primary btn-secondary">تحقق وأنشئ حساب</button>
+                </div>
+                
+                <p v-if="verificationMessage" :class="verificationMessage.includes('✅') ? 'success-msg' : 'error-msg'">{{ verificationMessage }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- المتجر بعد تسجيل الدخول -->
+    <div v-else>
+        <div class="header">
+            <div class="logo"><h1>Technology Pro</h1><p>أحدث التقنيات بين يديك</p></div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <a href="https://wa.me/201101359258" target="_blank" class="support-wa">📞 دعم واتساب 01101359258</a>
+                <div class="user-info">👤 {{ currentUser }} <button @click="logout" class="logout-btn">تسجيل خروج</button></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2>🛍️ المنتجات</h2>
+            <div class="products-grid">
+                <div v-for="(product, idx) in products" :key="idx" class="product-card">
+                    <div class="product-title">{{ product.name }}</div>
+                    <div class="product-price">{{ product.price }} ج.م</div>
+                    <button class="add-to-cart" @click="addToCart(product)">➕ أضف للسلة</button>
+                </div>
+            </div>
+
+            <div class="cart-section">
+                <h3>🛒 سلة المشتريات</h3>
+                <div v-if="cart.length === 0">السلة فارغة</div>
+                <div v-for="(item, idx) in cart" :key="idx" class="cart-item">
+                    <span>{{ item.name }} ({{ item.quantity }})</span>
+                    <span>{{ item.price * item.quantity }} ج.م</span>
+                    <button @click="removeFromCart(idx)" style="background:#ef4444; border:none; padding:2px 10px; border-radius:20px; cursor:pointer; color:white">✖</button>
+                </div>
+                <div><strong>الإجمالي: {{ totalPrice }} ج.م</strong></div>
+                <button class="checkout-btn" @click="placeOrder">📦 تأكيد الطلب</button>
+            </div>
+        </div>
+
+        <!-- لايف شات -->
+        <div class="chat-widget">
+            <div class="chat-header" @click="toggleChat">
+                <span>💬 لايف شات - الدعم الفني</span>
+                <span>{{ chatOpen ? '▼' : '▲' }}</span>
+            </div>
+            <div class="chat-body" :class="{open: chatOpen}">
+                <div class="chat-messages" ref="chatMessages">
+                    <div v-for="(msg, i) in chatMessages" :key="i" :class="['message-bubble', msg.sender === 'user' ? 'user-msg' : 'admin-msg']">
+                        {{ msg.text }}
+                    </div>
+                </div>
+                <div style="display:flex; padding:0.5rem; gap:0.5rem">
+                    <input type="text" v-model="chatInput" @keyup.enter="sendMessage" style="flex:1; background:#1e293b; border:none; padding:0.6rem; border-radius:1rem; color:white">
+                    <button @click="sendMessage" style="background:#3b82f6; border:none; padding:0.6rem 1.2rem; border-radius:1rem; cursor:pointer">إرسال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: {
+            isLoggedIn: false,
+            currentUser: '',
+            activeTab: 'login',
+            loginUsername: '',
+            loginPassword: '',
+            registerMethod: 'whatsapp', // 'whatsapp' or 'email'
+            regFullName: '',
+            regEmail: '',
+            regPhone: '',
+            regPassword: '',
+            verificationSent: false,
+            verificationCode: '',
+            verificationMessage: '',
+            pendingVerificationData: null,
+            products: [],
+            cart: [],
+            chatMessages: [],
+            chatInput: '',
+            chatOpen: true
+        },
+        computed: {
+            totalPrice() { 
+                return this.cart.reduce((s, i) => s + (i.price * i.quantity), 0); 
+            }
+        },
+        mounted() {
+            this.loadProducts();
+            this.loadChat();
+            const saved = localStorage.getItem('techpro_loggedUser');
+            if(saved) { 
+                this.currentUser = saved; 
+                this.isLoggedIn = true; 
+            }
+            // تحديث الشات كل 3 ثواني
+            setInterval(() => { 
+                if(this.isLoggedIn) this.loadChat(); 
+            }, 3000);
+        },
+        methods: {
+            loadProducts() {
+                let p = localStorage.getItem('techpro_products');
+                if(!p) {
+                    const defaultProducts = [
+                        { name: "لابتوب Pro X", price: 25000 },
+                        { name: "ماوس لاسلكي", price: 450 },
+                        { name: "كيبورد ميكانيكي", price: 1200 },
+                        { name: "شاشة 27 بوصة", price: 8500 }
+                    ];
+                    localStorage.setItem('techpro_products', JSON.stringify(defaultProducts));
+                    this.products = defaultProducts;
+                } else {
+                    this.products = JSON.parse(p);
+                }
+            },
+            loadChat() {
+                let chat = localStorage.getItem('techpro_chat');
+                this.chatMessages = chat ? JSON.parse(chat) : [{ sender: 'admin', text: 'مرحباً! كيف يمكنني مساعدتك؟' }];
+                this.$nextTick(() => { 
+                    if(this.$refs.chatMessages) 
+                        this.$refs.chatMessages.scrollTop = this.$refs.chatMessages.scrollHeight; 
+                });
+            },
+            sendMessage() {
+                if(!this.chatInput.trim()) return;
+                let msgs = JSON.parse(localStorage.getItem('techpro_chat') || '[]');
+                msgs.push({ sender: 'user', text: this.chatInput, time: Date.now(), user: this.currentUser });
+                localStorage.setItem('techpro_chat', JSON.stringify(msgs));
+                this.chatInput = '';
+                this.loadChat();
+            },
+            toggleChat() { 
+                this.chatOpen = !this.chatOpen; 
+            },
+            addToCart(product) { 
+                let exist = this.cart.find(i => i.name === product.name); 
+                if(exist) exist.quantity++; 
+                else this.cart.push({ name: product.name, price: product.price, quantity: 1 }); 
+            },
+            removeFromCart(idx) { 
+                this.cart.splice(idx,1); 
+            },
+            placeOrder() {
+                if(!this.cart.length) { 
+                    alert("السلة فارغة"); 
+                    return; 
+                }
+                let orders = JSON.parse(localStorage.getItem('techpro_orders') || '[]');
+                orders.push({ 
+                    id: Date.now(), 
+                    user: this.currentUser, 
+                    items: JSON.parse(JSON.stringify(this.cart)), 
+                    total: this.totalPrice, 
+                    status: 'جديد', 
+                    date: new Date().toLocaleString() 
+                });
+                localStorage.setItem('techpro_orders', JSON.stringify(orders));
+                alert("✅ تم إرسال الطلب بنجاح! سيتم التواصل معك قريباً.");
+                this.cart = [];
+            },
+            sendVerificationCode(type) {
+                // التحقق من البيانات حسب الطريقة
+                if(type === 'whatsapp') {
+                    if(!this.regPhone || this.regPhone.length < 10) {
+                        this.verificationMessage = "❌ أدخل رقم جوال صحيح (مثال: 201012345678)";
+                        return;
+                    }
+                } else if(type === 'email') {
+                    if(!this.regEmail || !this.regEmail.includes('@')) {
+                        this.verificationMessage = "❌ أدخل بريد إلكتروني صحيح";
+                        return;
+                    }
+                }
+                
+                if(!this.regFullName.trim()) {
+                    this.verificationMessage = "❌ أدخل الاسم الكامل";
+                    return;
+                }
+                if(!this.regPassword || this.regPassword.length < 4) {
+                    this.verificationMessage = "❌ كلمة السر يجب أن تكون 4 أحرف على الأقل";
+                    return;
+                }
+                
+                const code = Math.floor(100000 + Math.random() * 900000).toString();
+                
+                // حفظ بيانات الانتظار
+                this.pendingVerificationData = {
+                    fullName: this.regFullName,
+                    contact: type === 'whatsapp' ? this.regPhone : this.regEmail,
+                    contactType: type,
+                    password: this.regPassword,
+                    code: code
+                };
+                
+                if(type === 'whatsapp') {
+                    let waMessage = `🔐 *Technology Pro* كود التحقق الخاص بك: *${code}*%0aاستخدم هذا الكود لتفعيل حسابك في المتجر.`;
+                    let formattedPhone = this.regPhone.replace(/^0/, '20').replace(/^\+/, '');
+                    let waUrl = `https://wa.me/${formattedPhone}?text=${waMessage}`;
+                    window.open(waUrl, '_blank');
+                    this.verificationMessage = `✅ تم إرسال الكود عبر واتساب إلى ${this.regPhone}. أدخل الكود أدناه للتفعيل.`;
+                } else {
+                    // محاكاة إرسال Gmail (نسخ الكود للحافظة)
+                    navigator.clipboard.writeText(code).then(() => {
+                        this.verificationMessage = `📧 تم إنشاء كود التحقق: ${code} (تم نسخه). أدخل الكود أدناه للتفعيل. (في الواقع سيرسل لبريدك)`;
+                    }).catch(() => {
+                        this.verificationMessage = `📧 كود التحقق: ${code} . أدخله للتفعيل.`;
+                    });
+                }
+                this.verificationSent = true;
+            },
+            verifyAndRegister() {
+                if(!this.pendingVerificationData) { 
+                    this.verificationMessage = "❌ أرسل الكود أولاً"; 
+                    return; 
+                }
+                if(this.verificationCode !== this.pendingVerificationData.code) { 
+                    this.verificationMessage = "❌ الكود غير صحيح، حاول مرة أخرى"; 
+                    return; 
+                }
+                
+                let users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                
+                // التحقق من عدم تكرار نفس الوسيلة
+                let existing = null;
+                if(this.pendingVerificationData.contactType === 'whatsapp') {
+                    existing = users.find(u => u.phone === this.pendingVerificationData.contact);
+                } else {
+                    existing = users.find(u => u.email === this.pendingVerificationData.contact);
+                }
+                
+                if(existing) { 
+                    this.verificationMessage = "❌ هذا الرقم أو البريد مسجل بالفعل"; 
+                    return; 
+                }
+                
+                let newUser = {
+                    username: this.pendingVerificationData.fullName,
+                    password: this.pendingVerificationData.password,
+                    email: this.pendingVerificationData.contactType === 'email' ? this.pendingVerificationData.contact : null,
+                    phone: this.pendingVerificationData.contactType === 'whatsapp' ? this.pendingVerificationData.contact : null,
+                    contactType: this.pendingVerificationData.contactType,
+                    createdAt: new Date().toISOString()
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('registeredUsers', JSON.stringify(users));
+                
+                this.verificationMessage = "✅ تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.";
+                
+                // إعادة تعيين الحقول بعد 2 ثانية
+                setTimeout(() => { 
+                    this.activeTab = 'login'; 
+                    this.verificationSent = false; 
+                    this.verificationCode = '';
+                    this.regFullName = '';
+                    this.regEmail = '';
+                    this.regPhone = '';
+                    this.regPassword = '';
+                    this.pendingVerificationData = null;
+                    this.verificationMessage = '';
+                }, 2000);
+            },
+            login() {
+                let users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                let found = users.find(u => 
+                    u.username === this.loginUsername || 
+                    u.email === this.loginUsername || 
+                    u.phone === this.loginUsername
+                );
+                if(found && found.password === this.loginPassword) {
+                    this.currentUser = found.username;
+                    this.isLoggedIn = true;
+                    localStorage.setItem('techpro_loggedUser', found.username);
+                    this.loginUsername = '';
+                    this.loginPassword = '';
+                } else {
+                    alert("❌ اسم المستخدم أو كلمة السر غير صحيحة");
+                }
+            },
+            forgotPassword() {
+                let identifier = prompt("أدخل اسم المستخدم أو البريد أو رقم الهاتف لاستعادة كلمة المرور:");
+                if(identifier) {
+                    let users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                    let found = users.find(u => u.username === identifier || u.email === identifier || u.phone === identifier);
+                    if(found) {
+                        alert(`🔑 كلمة المرور الخاصة بحساب "${found.username}" هي: ${found.password}`);
+                    } else {
+                        alert("❌ لا يوجد حساب بهذه البيانات");
+                    }
+                }
+            },
+            logout() {
+                this.isLoggedIn = false;
+                localStorage.removeItem('techpro_loggedUser');
+                this.cart = [];
+            }
+        }
+    });
+</script>
+</body>
+</html>
